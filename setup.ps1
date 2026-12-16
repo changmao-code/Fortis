@@ -74,7 +74,7 @@ if ($LASTEXITCODE -ne 0) {
 
     if (Test-Path "$venvPy") {
         Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null } | Out-Null
-        $LASTEXITCODE = 0
+        $global:LASTEXITCODE = 0
     }
 
     $wheelUrl = $env:FORTIS_LLAMA_WHEEL_URL
@@ -90,7 +90,7 @@ if ($LASTEXITCODE -ne 0) {
             } else {
                 Write-Host "       Custom wheel reports no GPU offload support - falling back to the standard wheels..."
                 Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null } | Out-Null
-                $LASTEXITCODE = 0
+                $global:LASTEXITCODE = 0
             }
         }
     }
@@ -109,7 +109,7 @@ if ($LASTEXITCODE -ne 0) {
         } else {
             Write-Host "       CUDA wheel failed to install or import - cleaning up and trying the CPU wheel..."
             Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null } | Out-Null
-            $LASTEXITCODE = 0
+            $global:LASTEXITCODE = 0
         }
     }
     if (-not $ok) {
@@ -121,7 +121,7 @@ if ($LASTEXITCODE -ne 0) {
         } else {
             Write-Host "       CPU wheel unavailable - cleaning up and trying PyPI (may build from source)..."
             Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null } | Out-Null
-            $LASTEXITCODE = 0
+            $global:LASTEXITCODE = 0
         }
     }
     if (-not $ok) {
