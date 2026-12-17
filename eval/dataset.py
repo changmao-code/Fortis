@@ -127,15 +127,16 @@ def list_sample_docs():
 
 
 def sha256_file(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        while True:
-            block = fh.read(1024 * 1024)
-            if not block:
-                break
-            digest.update(block)
-    return digest.hexdigest()
+    """SHA-256 of a file with line endings normalised to LF.
 
+    Git converts LF to CRLF on Windows checkouts (core.autocrlf), so hashing
+    raw bytes gave a different result on each platform and the manifest could
+    not verify anywhere. Normalising CRLF to LF first makes the hash depend on
+    the content only.
+    """
+    with open(path, "rb") as fh:
+        data = fh.read()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 def _load_text_file(path):
     with open(path, "r", encoding="utf-8", errors="replace") as fh:

@@ -526,3 +526,11 @@ def test_ensure_documents_seeds_missing_framework_corpus():
     rag_ablation._ensure_documents("seed-check-eng", [], messages.append)
     assert collection.count() == full, "seeding is idempotent"
     assert messages == []
+
+
+def test_sha256_file_ignores_line_endings(tmp_path):
+    lf = tmp_path / "lf.txt"
+    crlf = tmp_path / "crlf.txt"
+    lf.write_bytes(b"a\nb\n")
+    crlf.write_bytes(b"a\r\nb\r\n")
+    assert eval_ds.sha256_file(str(lf)) == eval_ds.sha256_file(str(crlf))
