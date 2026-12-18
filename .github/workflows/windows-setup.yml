@@ -1,0 +1,35 @@
+name: windows-setup
+
+# The main "tests" workflow runs only on Ubuntu and never executes setup.ps1,
+# so Windows-only installer failures (issues #1 and #2) went unnoticed.
+# This job runs the real installer under Windows PowerShell 5.1.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  setup-ps51:
+    name: setup.ps1 on Windows PowerShell 5.1
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Show PowerShell version
+        shell: powershell
+        run: $PSVersionTable.PSVersion
+
+      - name: Run setup.ps1 -NoLaunch
+        shell: powershell
+        run: |
+          .\setup.ps1 -NoLaunch
+          exit $LASTEXITCODE
