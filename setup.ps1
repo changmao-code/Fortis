@@ -1,5 +1,9 @@
 # Fortis Desktop setup script (Windows)
 # Usage:  right-click -> Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File setup.ps1
+param(
+    # Skip starting the app at the end (used by CI and scripted installs).
+    [switch]$NoLaunch
+)
 $ErrorActionPreference = "Stop"
 
 function Invoke-Native {
@@ -7,6 +11,11 @@ function Invoke-Native {
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try { & $Command } finally { $ErrorActionPreference = $prev }
+}
+
+function Wait-ForUser {
+    # GitHub Actions sets CI=true; nobody is there to press Enter.
+    if (-not $env:CI) { Read-Host "  Press Enter to exit" | Out-Null }
 }
 
 Write-Host ""
@@ -26,7 +35,7 @@ if (-not $py) {
     Write-Host "  [X] Python 3.10+ not found." -ForegroundColor Red
     Write-Host "      Install it from https://www.python.org/downloads/" -ForegroundColor Yellow
     Write-Host "      IMPORTANT: tick 'Add python.exe to PATH' in the installer." -ForegroundColor Yellow
-    Read-Host "  Press Enter to exit"
+    Wait-ForUser
     exit 1
 }
 Write-Host "  [ok] $(& $py --version)"
@@ -36,7 +45,7 @@ Set-Location $PSScriptRoot
 if (-not (Test-Path ".venv\Scripts\python.exe")) {
     Write-Host "  [..] Creating virtual environment (one-time)..."
     & $py -m venv .venv
-    if ($LASTEXITCODE -ne 0) { Write-Host "  [X] venv creation failed" -ForegroundColor Red; Read-Host "  Press Enter to exit"; exit 1 }
+    if ($LASTEXITCODE -ne 0) { Write-Host "  [X] venv creation failed" -ForegroundColor Red; Wait-ForUser; exit 1 }
 } else {
     Write-Host "  [ok] Virtual environment exists"
 }
@@ -47,7 +56,7 @@ $probe = Invoke-Native { & $venvPy -c "import fastapi, chromadb, fitz, docx, ppt
 if ($LASTEXITCODE -ne 0) {
     Write-Host "  [..] Installing dependencies (first run only, ~5 min)..."
     & $venvPy -m pip install --disable-pip-version-check -r requirements-dev.txt
-    if ($LASTEXITCODE -ne 0) { Write-Host "  [X] Dependency install failed - check internet connection" -ForegroundColor Red; Read-Host "  Press Enter to exit"; exit 1 }
+    if ($LASTEXITCODE -ne 0) { Write-Host "  [X] Dependency install failed - check internet connection" -ForegroundColor Red; Wait-ForUser; exit 1 }
     Write-Host "  [ok] Dependencies installed"
 } else {
     Write-Host "  [ok] Dependencies present"
@@ -147,7 +156,7 @@ if ($LASTEXITCODE -ne 0) {
             Write-Host "        1. Install Python 3.13 (has prebuilt wheels) and rerun setup." -ForegroundColor Yellow
             Write-Host "        2. Install Visual Studio Build Tools (Desktop development with C++) and rerun." -ForegroundColor Yellow
             Write-Host "        3. Use the community Windows wheel collection (cp314) from: llama-cpp-wheels on Hugging Face." -ForegroundColor Yellow
-            Read-Host "  Press Enter to exit"
+            Wait-ForUser
             exit 1
         }
     }
@@ -162,7 +171,7 @@ $env:EMBEDDING_BACKEND = "hash-stub"
 Invoke-Native { & $venvPy -m pytest desktop\tests\ -q --no-header 2>&1 } | Select-Object -Last 15
 if ($LASTEXITCODE -ne 0) {
     Write-Host "  [X] Self-test failed - see output above" -ForegroundColor Red
-    Read-Host "  Press Enter to exit"
+    Wait-ForUser
     exit 1
 }
 Remove-Item Env:EMBEDDING_BACKEND -ErrorAction SilentlyContinue
@@ -172,4 +181,8 @@ Write-Host ""
 Write-Host "  Setup complete. Starting Fortis..." -ForegroundColor Green
 Write-Host "  (First chat message downloads the AI model - about 3.4 GB, one time.)"
 Write-Host ""
+if ($NoLaunch) {
+    Write-Host "  -NoLaunch given: not starting the app."
+    exit 0
+}
 & $venvPy desktop\app.py
