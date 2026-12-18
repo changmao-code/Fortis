@@ -55,3 +55,6 @@ jobs:
           test -f "$RUNNER_TEMP/ci-eval-smoke/results.csv"
           test -f "$RUNNER_TEMP/ci-eval-smoke/manifest.json"
           grep -q "LIMITATIONS" "$RUNNER_TEMP/ci-eval-smoke/summary.md"
+          # Dataset integrity gate (see #5): fail if the eval manifest does not verify.
+          grep -q "manifest verification: ok=True" "$RUNNER_TEMP/ci-eval-smoke/summary.md"
+
