@@ -534,3 +534,8 @@ def test_sha256_file_ignores_line_endings(tmp_path):
     lf.write_bytes(b"a\nb\n")
     crlf.write_bytes(b"a\r\nb\r\n")
     assert eval_ds.sha256_file(str(lf)) == eval_ds.sha256_file(str(crlf))
+
+def test_soc_qa_dataset_loads_and_validates():
+    path = eval_ds.DEFAULT_GOLDEN_QA_PATH.replace("golden_qa.json", "soc_qa.json")
+    dataset = eval_ds.load_golden_dataset(path)
+    assert len(dataset["items"]) == 24

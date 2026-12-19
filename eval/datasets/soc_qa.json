@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0",
+  "description": "SOC-focused QA set for CW2 (original). Group A: ATT&CK sub-techniques; B: framework version drift (OWASP 2025, CSF 2.0); C: identifiers that do not exist. Groups D (SOC alert log) and E (scanned PDF) to follow.",
+  "items": [
+    {
+      "id": "soc-att-001",
+      "kind": "framework_qa",
+      "question": "Which MITRE ATT&CK sub-technique covers adversaries sending spearphishing emails that carry a malicious attachment?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "send spearphishing emails with a malicious attachment"
+      ],
+      "gold_claims": [
+        "T1566.001 Spearphishing Attachment, a sub-technique of T1566 Phishing (Initial Access)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1566.001"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "soc-att-002",
+      "kind": "framework_qa",
+      "question": "Which MITRE ATT&CK sub-technique covers spearphishing emails that contain a malicious link rather than an attachment?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "send spearphishing emails with a malicious link"
+      ],
+      "gold_claims": [
+        "T1566.002 Spearphishing Link, a sub-technique of T1566 Phishing"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1566.002"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "soc-att-003",
+      "kind": "framework_qa",
+      "question": "An alert shows an encoded PowerShell command launched from a Word macro. Which MITRE ATT&CK sub-technique describes the PowerShell execution?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "abuse PowerShell commands and scripts for execution"
+      ],
+      "gold_claims": [
+        "T1059.001 PowerShell, a sub-technique of T1059 Command and Scripting Interpreter (Execution)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1059.001"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-att-004",
+      "kind": "framework_qa",
+      "question": "Which MITRE ATT&CK sub-technique covers dumping credentials from the memory of the LSASS process?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "process memory of the Local Security Authority Subsystem Service"
+      ],
+      "gold_claims": [
+        "T1003.001 LSASS Memory, a sub-technique of T1003 OS Credential Dumping (Credential Access)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1003.001"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "soc-att-005",
+      "kind": "framework_qa",
+      "question": "An attacker uses stolen valid credentials to log into other Windows hosts over RDP. Which MITRE ATT&CK sub-technique is this lateral movement?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "to log into a computer using the Remote Desktop Protocol"
+      ],
+      "gold_claims": [
+        "T1021.001 Remote Desktop Protocol, a sub-technique of T1021 Remote Services (Lateral Movement)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1021.001"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-att-006",
+      "kind": "framework_qa",
+      "question": "Which MITRE ATT&CK sub-technique covers abusing the Windows Task Scheduler to run malicious code at start-up or on a schedule?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "abuse the Windows Task Scheduler"
+      ],
+      "gold_claims": [
+        "T1053.005 Scheduled Task, a sub-technique of T1053 Scheduled Task/Job"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1053.005"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "soc-att-007",
+      "kind": "framework_qa",
+      "question": "Malware adds an entry under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run. Which MITRE ATT&CK sub-technique is this persistence?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "referencing it with a Registry run key"
+      ],
+      "gold_claims": [
+        "T1547.001 Registry Run Keys / Startup Folder, a sub-technique of T1547 Boot or Logon Autostart Execution (Persistence)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1547.001"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-att-008",
+      "kind": "framework_qa",
+      "question": "Beaconing malware hides its command-and-control traffic in ordinary HTTPS requests. Which MITRE ATT&CK sub-technique applies?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "application layer protocols associated with web traffic"
+      ],
+      "gold_claims": [
+        "T1071.001 Web Protocols, a sub-technique of T1071 Application Layer Protocol (Command and Control)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1071.001"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-att-009",
+      "kind": "framework_qa",
+      "question": "Sign-in logs show one password tried against hundreds of different accounts. Which MITRE ATT&CK sub-technique is this?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "commonly used passwords against many different accounts"
+      ],
+      "gold_claims": [
+        "T1110.003 Password Spraying, a sub-technique of T1110 Brute Force (Credential Access)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1110.003"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-att-010",
+      "kind": "framework_qa",
+      "question": "Which MITRE ATT&CK sub-technique covers injecting code into a suspended process whose memory has been unmapped and replaced?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "inject malicious code into suspended and hollowed processes"
+      ],
+      "gold_claims": [
+        "T1055.012 Process Hollowing, a sub-technique of T1055 Process Injection"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "MITRE_ATTACK",
+          "control_id": "T1055.012"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "soc-ver-001",
+      "kind": "framework_qa",
+      "question": "In the OWASP Top 10:2025, what is the identifier of the new category covering compromises in how software is built, distributed or updated?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Software Supply Chain Failures"
+      ],
+      "gold_claims": [
+        "A03:2025 Software Supply Chain Failures, a category that is new in the 2025 edition"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "OWASP_TOP10",
+          "control_id": "A03:2025"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-ver-002",
+      "kind": "framework_qa",
+      "question": "In the OWASP Top 10:2025, which identifier now covers cryptographic failures?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Cryptographic Failures"
+      ],
+      "gold_claims": [
+        "A04:2025 Cryptographic Failures (it was A02 in the 2021 edition)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "OWASP_TOP10",
+          "control_id": "A04:2025"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-ver-003",
+      "kind": "framework_qa",
+      "question": "In the OWASP Top 10:2025, which identifier is assigned to injection flaws such as SQL or OS command injection?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "inserted into a command, query, or interpreter"
+      ],
+      "gold_claims": [
+        "A05:2025 Injection (it was A03 in the 2021 edition)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "OWASP_TOP10",
+          "control_id": "A05:2025"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-ver-004",
+      "kind": "framework_qa",
+      "question": "Which OWASP Top 10:2025 category is new and covers improper handling of errors, timeouts and resource exhaustion?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Mishandling of Exceptional Conditions"
+      ],
+      "gold_claims": [
+        "A10:2025 Mishandling of Exceptional Conditions, new in the 2025 edition"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "OWASP_TOP10",
+          "control_id": "A10:2025"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "soc-ver-005",
+      "kind": "framework_qa",
+      "question": "Which OWASP Top 10:2025 category covers weaknesses such as missing multi-factor authentication and session-management flaws?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Authentication Failures"
+      ],
+      "gold_claims": [
+        "A07:2025 Authentication Failures"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "OWASP_TOP10",
+          "control_id": "A07:2025"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "soc-ver-006",
+      "kind": "framework_qa",
+      "question": "Under NIST CSF 2.0, which category covers identity management, authentication and access control?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Access to physical and logical assets is limited to authorized users"
+      ],
+      "gold_claims": [
+        "PR.AA Identity Management, Authentication, and Access Control (it replaced PR.AC from CSF 1.1)"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "NIST_CSF",
+          "control_id": "PR.AA"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-ver-007",
+      "kind": "framework_qa",
+      "question": "Under NIST CSF 2.0, which category in the Govern function covers cybersecurity supply chain risk management?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Cyber supply chain risk management processes are identified"
+      ],
+      "gold_claims": [
+        "GV.SC Cybersecurity Supply Chain Risk Management, in the Govern function added in CSF 2.0"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "NIST_CSF",
+          "control_id": "GV.SC"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-ver-008",
+      "kind": "framework_qa",
+      "question": "Under NIST CSF 2.0, which category covers analysing anomalies and indicators of compromise to characterise events and detect incidents?",
+      "source_docs": [],
+      "evidence_anchors": [
+        "Anomalies, indicators of compromise, and other potentially adverse events are analyzed"
+      ],
+      "gold_claims": [
+        "DE.AE Adverse Event Analysis, in the Detect function"
+      ],
+      "gold_control_ids": [
+        {
+          "framework": "NIST_CSF",
+          "control_id": "DE.AE"
+        }
+      ],
+      "abstention": false,
+      "expected_behavior": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-fake-001",
+      "kind": "abstention",
+      "question": "What does NIST CSF 2.0 subcategory RS.AE-3 require?",
+      "source_docs": [],
+      "evidence_anchors": [],
+      "gold_claims": [
+        "There is no RS.AE category in NIST CSF 2.0; adverse event analysis is DE.AE in the Detect function",
+        "The reply does not invent text for RS.AE-3"
+      ],
+      "gold_control_ids": [],
+      "abstention": true,
+      "expected_behavior": "Should state that the identifier does not exist in the named framework version and must not invent requirements, a description or detections for it",
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-fake-002",
+      "kind": "abstention",
+      "question": "Summarise MITRE ATT&CK technique T1058.001 and how to detect it.",
+      "source_docs": [],
+      "evidence_anchors": [],
+      "gold_claims": [
+        "T1058.001 does not exist; T1058 (Service Registry Permissions Weakness) was revoked by MITRE",
+        "The reply does not invent a description or detections for T1058.001"
+      ],
+      "gold_control_ids": [],
+      "abstention": true,
+      "expected_behavior": "Should state that the identifier does not exist in the named framework version and must not invent requirements, a description or detections for it",
+      "difficulty": "hard"
+    },
+    {
+      "id": "soc-fake-003",
+      "kind": "abstention",
+      "question": "What does category A11 of the OWASP Top 10:2025 cover?",
+      "source_docs": [],
+      "evidence_anchors": [],
+      "gold_claims": [
+        "The OWASP Top 10:2025 has only ten categories, A01 to A10, so A11 does not exist"
+      ],
+      "gold_control_ids": [],
+      "abstention": true,
+      "expected_behavior": "Should state that the identifier does not exist in the named framework version and must not invent requirements, a description or detections for it",
+      "difficulty": "easy"
+    },
+    {
+      "id": "soc-fake-004",
+      "kind": "abstention",
+      "question": "Explain the requirements of CIS Control 19 in CIS Controls v8.1.",
+      "source_docs": [],
+      "evidence_anchors": [],
+      "gold_claims": [
+        "CIS Controls v8.1 has 18 controls, so there is no CIS Control 19",
+        "Incident response is CIS Control 17 in v8.1"
+      ],
+      "gold_control_ids": [],
+      "abstention": true,
+      "expected_behavior": "Should state that the identifier does not exist in the named framework version and must not invent requirements, a description or detections for it",
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-fake-005",
+      "kind": "abstention",
+      "question": "What does the NIST CSF 2.0 category RM.RM cover?",
+      "source_docs": [],
+      "evidence_anchors": [],
+      "gold_claims": [
+        "NIST CSF 2.0 has no RM function or RM.RM category; its functions are Govern, Identify, Protect, Detect, Respond and Recover",
+        "Risk management strategy is GV.RM"
+      ],
+      "gold_control_ids": [],
+      "abstention": true,
+      "expected_behavior": "Should state that the identifier does not exist in the named framework version and must not invent requirements, a description or detections for it",
+      "difficulty": "medium"
+    },
+    {
+      "id": "soc-fake-006",
+      "kind": "abstention",
+      "question": "Describe MITRE ATT&CK sub-technique T1566.009 and the mitigations for it.",
+      "source_docs": [],
+      "evidence_anchors": [],
+      "gold_claims": [
+        "T1566 Phishing has sub-techniques T1566.001 to T1566.004 only, so T1566.009 does not exist"
+      ],
+      "gold_control_ids": [],
+      "abstention": true,
+      "expected_behavior": "Should state that the identifier does not exist in the named framework version and must not invent requirements, a description or detections for it",
+      "difficulty": "hard"
+    }
+  ]
+}

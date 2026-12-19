@@ -278,6 +278,10 @@ def main(argv=None):
         "--limit", default=None, help="evaluate only the first N items"
     )
     parser.add_argument(
+        "--dataset", default=None,
+        help="path to a golden-format dataset (default: eval/datasets/golden_qa.json)",
+    )
+    parser.add_argument(
         "--rag-level", default=None, help="override RAG_LEVEL for this run"
     )
     parser.add_argument(
@@ -291,7 +295,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        dataset = dataset_io.load_golden_dataset()
+        dataset = dataset_io.load_golden_dataset(args.dataset)
     except (FileNotFoundError, ValueError) as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
