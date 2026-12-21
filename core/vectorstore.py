@@ -1,3 +1,5 @@
+import hashlib
+import json
 import logging
 import uuid
 from typing import List, Dict, Optional
@@ -159,6 +161,12 @@ def query_frameworks(query: str, top_k: int, framework: Optional[str] = None) ->
     return _flatten(result)
 
 
+def seed_digest(chunks: List[Dict[str, str]]) -> str:
+    """SHA-256 of a framework seed, independent of key order and line endings."""
+    payload = json.dumps(chunks, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def seed_framework_chunks(framework: str, chunks: List[Dict[str, str]], force: bool = False) -> None:
     """chunks: list of dicts with at least {"id": control_id, "text": control_text}.
     Optional keys (title, version, source_url, function, category) are carried
@@ -167,17 +175,34 @@ def seed_framework_chunks(framework: str, chunks: List[Dict[str, str]], force: b
     loading verbatim official text over the built-in paraphrased seed)."""
     if not chunks:
         return
-    existing = _frameworks.get(where={"framework": framework})
+    # Fingerprint of the seed content. Without it, an edited core/frameworks/*.json
+    # never reached an existing store: the early return below kept the old entries
+    # silently, so an updated corpus had no effect (Issue #8).
+    digest = seed_digest(chunks)
+    existing = _frameworks.get(where={"framework": framework}, include=["metadatas"])
     if existing["ids"]:
+        metas = existing.get("metadatas") or []
         if not force:
-            return  # already seeded, leave as-is
+            if any((m or {}).get("source_type") == "verbatim_official" for m in metas):
+                return  # a user-loaded official document replaces the built-in seed
+            if metas and all((m or {}).get("seed_digest") == digest for m in metas):
+                return  # already seeded with exactly this content
+            logger.info(
+                "Framework %s seed changed (%d -> %d entries); re-seeding",
+                framework, len(existing["ids"]), len(chunks),
+            )
         _frameworks.delete(ids=existing["ids"])
 
     ids = [f"{framework}::{c['id']}" for c in chunks]
     texts = [c["text"] for c in chunks]
     metadatas = []
     for c in chunks:
-        meta = {"framework": framework, "control_id": c["id"], "source_type": "built_in"}
+        meta = {
+            "framework": framework,
+            "control_id": c["id"],
+            "source_type": "built_in",
+            "seed_digest": digest,
+        }
         for optional_key in ("title", "version", "source_url", "function", "category"):
             if c.get(optional_key):
                 meta[optional_key] = c[optional_key]
