@@ -24,7 +24,7 @@ _FILES = {
 def seed_all_frameworks() -> None:
     for framework, filename in _FILES.items():
         path = os.path.join(_DIR, filename)
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             entries = json.load(f)
         seed_framework_chunks(framework, entries)
 
