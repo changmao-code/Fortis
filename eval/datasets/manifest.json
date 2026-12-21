@@ -10,7 +10,7 @@
     "core/frameworks/gdpr.json": "681d47ab2e70744407ab6614d1af0b3fb3b22dcdd12e94b97eb646eb55bc3d2d",
     "core/frameworks/hipaa_security_rule.json": "c27e83aa4e5f7bdac2095e02fea90d6d691f137eef107b7d8dc95b0a908892a5",
     "core/frameworks/iso_27001.json": "94308affc2a4249640d264ec641ea9f48a803482c6c499d10177d1ab8b38a313",
-    "core/frameworks/mitre_attack.json": "ad8ec66930d622fb6f21015144338b120ca7dcee54a01ef390baac96f8eec4b2",
+    "core/frameworks/mitre_attack.json": "e5084de61d0139bc36321dc003eabc3d89314c3118a756549ee4779682446d25",
     "core/frameworks/nist_800_53.json": "68d1284c0baefde71da14b85b0776e720f0e368b450940ef0434f30312325f52",
     "core/frameworks/nist_csf.json": "c1b52c5e1046e00534fddec650f905cf6446cfd9b424e5a72311555900302615",
     "core/frameworks/owasp_top10.json": "0c6fe4552352dd0a6fbb304dfa9a2a64e70c76c5a1e6f6a95066b8801617cdff",
