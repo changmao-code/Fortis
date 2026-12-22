@@ -124,6 +124,13 @@ class Settings:
     report_dir: str = os.getenv("REPORT_DIR", os.path.join(DATA_DIR, "reports"))
     db_path: str = os.getenv("DB_PATH", os.path.join(DATA_DIR, "engagements.sqlite3"))
 
+    # ---- OCR (scanned PDF pages, core/ocr.py) ----
+    ocr_enabled: bool = os.getenv("FORTIS_OCR", "1") == "1"
+    ocr_dpi: int = _env_int("FORTIS_OCR_DPI", "200")
+    # OCR takes seconds per page on CPU; the cap keeps one upload bounded.
+    # Pages past it are marked as unread in the text, not dropped silently.
+    ocr_max_pages: int = _env_int("FORTIS_OCR_MAX_PAGES", "50")
+
     # ---- RAG budgets ----
     # Upper bound on the chat PROMPT (system + history + retrieved excerpts +
     # question). The effective budget is the smaller of this and

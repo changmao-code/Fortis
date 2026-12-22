@@ -14,6 +14,7 @@ import docx
 import pptx
 import openpyxl
 
+from . import ocr
 from .config import settings
 
 
@@ -47,12 +48,35 @@ def extract_text(file_path: str) -> str:
         raise ValueError(f"Unsupported or binary file type: {ext}")
 
 
+_UNREAD_PAGE = "[This page is a scanned image and was not read.]"
+
+
 def _extract_pdf(path: str) -> str:
+    """Page text, with OCR for pages that are only a scanned image. OCR pages
+    are marked "(OCR)" so the label follows the text into every chunk header
+    and citation. Returns "" when no page could be read: the page markers
+    alone used to pass the callers' "no extractable text" check, so a scan was
+    reported as indexed although it had no content (Issue #10)."""
     text_parts = []
+    has_text = False
+    ocr_pages = 0
     with pymupdf.open(path) as doc:
         for page_num, page in enumerate(doc, start=1):
-            text_parts.append(f"\n--- Page {page_num} ---\n{page.get_text()}")
-    return "".join(text_parts)
+            text = page.get_text()
+            label = f"Page {page_num}"
+            if ocr.needs_ocr(page, text):
+                scanned = None
+                if ocr_pages < settings.ocr_max_pages:
+                    ocr_pages += 1
+                    scanned = ocr.read_page(page)
+                if scanned:
+                    text, label = scanned, f"{label} (OCR)"
+                elif not text.strip():
+                    text_parts.append(f"\n--- {label} ---\n{_UNREAD_PAGE}\n")
+                    continue
+            has_text = has_text or bool(text.strip())
+            text_parts.append(f"\n--- {label} ---\n{text}")
+    return "".join(text_parts) if has_text else ""
 
 
 def _extract_docx(path: str) -> str:
@@ -212,7 +236,7 @@ def chunk_text(
     return [c for c in chunks if c.strip()]
 
 
-_PAGE_MARKER_RE = re.compile(r"^--- (Page \d{1,4}|Slide \d{1,4}|Sheet: [^\n-]{0,200}?) ---\s*$", re.MULTILINE)
+_PAGE_MARKER_RE = re.compile(r"^--- (Page \d{1,4}(?: \(OCR\))?|Slide \d{1,4}|Sheet: [^\n-]{0,200}?) ---\s*$", re.MULTILINE)
 
 _SANITIZE_RE = re.compile(r"[\r\n\x00-\x1f]+")
 
@@ -247,7 +271,8 @@ def _page_span_label(text: str, start: int, end: int, markers: list = None) -> s
     kinds = {label.split(" ")[0] for label in labels}
     numbers = [label.split(" ")[1] for label in labels]
     if kinds == {"Page"}:
-        return f"pages {numbers[0]}-{numbers[-1]}"
+        suffix = " (OCR)" if any(label.endswith("(OCR)") for label in labels) else ""
+        return f"pages {numbers[0]}-{numbers[-1]}{suffix}"
     if kinds == {"Slide"}:
         return f"slides {numbers[0]}-{numbers[-1]}"
     return ", ".join(label.lower() for label in labels)

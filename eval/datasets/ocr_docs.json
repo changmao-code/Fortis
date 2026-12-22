@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "description": "Synthetic SOC documents for the scanned-PDF (OCR) evaluation. All names are invented; addresses use documentation ranges (RFC 5737, RFC 2606).",
+  "docs": [
+    {
+      "id": "ocr-report",
+      "font": "helv",
+      "size": 11,
+      "lines": [
+        "INCIDENT REPORT IR-2026-0417",
+        "Classification: Internal use only",
+        "",
+        "Summary",
+        "On 14 November 2026 at 09:42 UTC a finance user at Tamar Logistics opened",
+        "an invoice attachment sent from billing@invoice-portal.example.com.",
+        "The document started PowerShell, which downloaded a second stage from",
+        "203.0.113.45 and created a scheduled task named OfficeUpdateCheck.",
+        "",
+        "Findings",
+        "1. Initial access used a spearphishing attachment (T1566.001).",
+        "2. Execution used PowerShell (T1059.001) with an encoded command.",
+        "3. Persistence used a scheduled task (T1053.005) that ran every 30 minutes.",
+        "4. The host contacted 198.51.100.23 on port 8443 for 6 hours.",
+        "5. The VPN gateway was also missing the fix for CVE-2024-3400.",
+        "",
+        "Actions taken",
+        "The host FIN-WS-014 was isolated at 11:05 UTC by the on-call analyst.",
+        "Credentials for 3 accounts were reset and the sender domain was blocked."
+      ],
+      "iocs": ["203.0.113.45", "198.51.100.23", "invoice-portal.example.com", "CVE-2024-3400", "T1566.001", "T1059.001", "T1053.005"]
+    },
+    {
+      "id": "ocr-ioc-table",
+      "font": "helv",
+      "size": 10,
+      "lines": [
+        "INDICATORS OF COMPROMISE - CASE IR-2026-0417",
+        "",
+        "Type\tValue\tFirst seen",
+        "IPv4\t203.0.113.45\t2026-11-14 09:43",
+        "IPv4\t198.51.100.23\t2026-11-14 09:51",
+        "IPv4\t192.0.2.118\t2026-11-14 10:07",
+        "Domain\tinvoice-portal.example.com\t2026-11-14 09:38",
+        "Domain\tcdn-update.example.net\t2026-11-14 09:44",
+        "Domain\tlogin-0365.example.org\t2026-11-14 10:12",
+        "MD5\t9e107d9d372bb6826bd81d3542a419d6\t2026-11-14 09:43",
+        "SHA-1\t2fd4e1c67a2d28fced849ee1bb76e7391b93eb12\t2026-11-14 09:43",
+        "CVE\tCVE-2024-3400\t2026-11-14 10:30",
+        "CVE\tCVE-2023-23397\t2026-11-14 10:31"
+      ],
+      "iocs": ["203.0.113.45", "198.51.100.23", "192.0.2.118", "invoice-portal.example.com", "cdn-update.example.net", "login-0365.example.org", "9e107d9d372bb6826bd81d3542a419d6", "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12", "CVE-2024-3400", "CVE-2023-23397"]
+    },
+    {
+      "id": "ocr-alert-log",
+      "font": "cour",
+      "size": 8.5,
+      "lines": [
+        "SIEM EXPORT - HIGH SEVERITY ALERTS - 2026-11-14",
+        "",
+        "09:43:10 FIN-WS-014 powershell.exe -> 203.0.113.45:443 ALLOWED",
+        "09:44:02 FIN-WS-014 dns query cdn-update.example.net",
+        "09:51:37 FIN-WS-014 rundll32.exe -> 198.51.100.23:8443 ALLOWED",
+        "10:02:55 DC-01 4625 failed logon user=svc_backup src=192.0.2.118",
+        "10:02:56 DC-01 4625 failed logon user=j.trethewey src=192.0.2.118",
+        "10:03:01 DC-01 4624 logon success user=svc_backup src=192.0.2.118",
+        "10:07:19 DC-01 rule=T1110.003 password spraying suspected",
+        "10:12:44 MAIL-02 url click login-0365.example.org user=a.penrose",
+        "10:15:08 DC-01 rule=T1003.001 lsass.exe memory read by procdump.exe",
+        "10:21:30 FS-03 rule=T1021.001 RDP session from FIN-WS-014",
+        "11:05:00 FIN-WS-014 host isolated by analyst"
+      ],
+      "iocs": ["203.0.113.45", "198.51.100.23", "192.0.2.118", "cdn-update.example.net", "login-0365.example.org", "T1110.003", "T1003.001", "T1021.001"]
+    }
+  ]
+}
