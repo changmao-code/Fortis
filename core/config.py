@@ -147,6 +147,10 @@ class Settings:
     chunk_overlap_tokens: int = _env_int("CHUNK_OVERLAP_TOKENS", "60")
     top_k_user_doc: int = _env_int("TOP_K_USER_DOC", "6")
     top_k_framework: int = _env_int("TOP_K_FRAMEWORK", "4")
+    # At most this many of the top_k_framework controls may come from one
+    # framework, so a large corpus (ATT&CK is 765 of 1,093 entries) cannot
+    # crowd out the others. 0 turns the limit off.
+    top_k_per_framework: int = _env_int("FORTIS_TOP_K_PER_FRAMEWORK", "2")
 
     # Above this many tokens of total uploaded content, report generation
     # switches from a single flat LLM pass to a map-reduce pipeline: each

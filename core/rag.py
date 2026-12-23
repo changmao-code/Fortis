@@ -47,6 +47,27 @@ ROLE_PRESETS: Dict[str, str] = {
 }
 
 
+# How many fused candidates the per-framework limit chooses from, as a multiple
+# of top_k. 4 is what the hybrid search already fused, so the ranking itself is
+# unchanged. A deeper pool re-ranks: RRF lets an entry that is mediocre in both
+# lists overtake one that is first in a single list.
+_FRAMEWORK_POOL = 4
+
+
+def _limit_per_framework(hits: List[Dict], top_k: int, limit: int) -> List[Dict]:
+    """The best top_k hits with at most `limit` from any one framework, in
+    ranked order. If the other frameworks cannot fill the list, the best
+    remaining hits do, so the model never gets fewer controls than before."""
+    if limit <= 0:
+        return hits[:top_k]
+    kept, overflow, counts = [], [], {}
+    for hit in hits:
+        framework = (hit.get("metadata") or {}).get("framework")
+        counts[framework] = counts.get(framework, 0) + 1
+        (kept if counts[framework] <= limit else overflow).append(hit)
+    return (kept + overflow)[:top_k]
+
+
 def _retrieve_hits(
     engagement_id: str,
     query: str,
@@ -75,9 +96,15 @@ def _retrieve_hits(
         user_hits = vectorstore.query_user_documents_hybrid(
             engagement_id, query, tk_user, settings.rerank_candidate_multiplier
         )
-        framework_hits = vectorstore.query_frameworks_hybrid(
-            query, tk_fw, settings.rerank_candidate_multiplier
-        )
+        limit = settings.top_k_per_framework
+        if limit > 0:
+            framework_hits = _limit_per_framework(
+                vectorstore.query_frameworks_hybrid(query, tk_fw * _FRAMEWORK_POOL, 1), tk_fw, limit
+            )
+        else:
+            framework_hits = vectorstore.query_frameworks_hybrid(
+                query, tk_fw, settings.rerank_candidate_multiplier
+            )
     return user_hits, framework_hits
 
 
