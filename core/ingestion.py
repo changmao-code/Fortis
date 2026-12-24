@@ -238,6 +238,32 @@ def chunk_text(
 
 _PAGE_MARKER_RE = re.compile(r"^--- (Page \d{1,4}(?: \(OCR\))?|Slide \d{1,4}|Sheet: [^\n-]{0,200}?) ---\s*$", re.MULTILINE)
 
+_OCR_PAGE_RE = re.compile(r"^--- Page (\d{1,4}) \(OCR\) ---\s*$", re.MULTILINE)
+_UNREAD_PAGE_RE = re.compile(r"^--- Page (\d{1,4}) ---\n" + re.escape(_UNREAD_PAGE), re.MULTILINE)
+
+
+def _page_list(numbers: List[str]) -> str:
+    shown = ", ".join(numbers[:10])
+    more = f" and {len(numbers) - 10} more" if len(numbers) > 10 else ""
+    return f"{'page' if len(numbers) == 1 else 'pages'} {shown}{more}"
+
+
+def scan_notice(text: str) -> str:
+    """What the user must know about scanned pages in an uploaded file, or "".
+    OCR can misread a digit and still give a plausible address, so whoever
+    acts on an indicator has to be told where it came from."""
+    read, unread = _OCR_PAGE_RE.findall(text), _UNREAD_PAGE_RE.findall(text)
+    parts = []
+    if read:
+        parts.append(
+            f"Read with OCR: {_page_list(read)}. Check IP addresses, hashes and IDs "
+            "against the original before acting on them."
+        )
+    if unread:
+        parts.append(f"Scanned but not read: {_page_list(unread)}.")
+    return " ".join(parts)
+
+
 _SANITIZE_RE = re.compile(r"[\r\n\x00-\x1f]+")
 
 

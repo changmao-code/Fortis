@@ -1613,7 +1613,7 @@ $('file-input').onchange = async () => {
     try {
       const r = await api('/upload', { method: 'POST', body: fd });
       status(`Indexed ${file.name} — ${r.chunks_indexed} chunks.`);
-      addMsg('assistant', `📄 **${esc(file.name)}** ingested: ${r.chunks_indexed} chunks indexed. Ask me to review it.`);
+      addMsg('assistant', `📄 **${esc(file.name)}** ingested: ${r.chunks_indexed} chunks indexed. Ask me to review it.${r.notice ? `\n\n⚠️ ${esc(r.notice)}` : ''}`);
     } catch (e) { status('Upload failed: ' + e.message, true); }
   }
   $('file-input').value = '';

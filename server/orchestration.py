@@ -10,7 +10,7 @@ import re
 from typing import Dict, Optional
 
 from core import store, vectorstore
-from core.ingestion import extract_text, chunk_text_enriched
+from core.ingestion import extract_text, chunk_text_enriched, scan_notice
 from core.report_intent import format_report_reply
 from core.report_service import generate_report_result
 
@@ -171,7 +171,8 @@ class Orchestrator:
             return f"Failed to ingest {filename}: no extractable text."
         chunks, chunk_meta = chunk_text_enriched(text, filename, return_meta=True)
         n = vectorstore.add_user_document_chunks(engagement_id, filename, chunks, chunk_meta)
-        return f"Indexed **{filename}** ({n} chunks)."
+        notice = scan_notice(text)
+        return f"Indexed **{filename}** ({n} chunks)." + (f" {notice}" if notice else "")
 
     # ---- reports ----------------------------------------------------------------
 

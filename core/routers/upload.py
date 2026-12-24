@@ -6,7 +6,7 @@ from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from starlette.concurrency import run_in_threadpool
 
 from ..config import settings
-from ..ingestion import extract_text, chunk_text_enriched
+from ..ingestion import extract_text, chunk_text_enriched, scan_notice
 from .. import vectorstore, store, report_service
 
 router = APIRouter(prefix="/upload", tags=["upload"])
@@ -68,6 +68,7 @@ async def upload_file(
         "filename": display_name,
         "chunks_indexed": n_added,
         "characters_extracted": len(text),
+        "notice": scan_notice(text),
         "engagement_id": engagement_id,
     }
 
