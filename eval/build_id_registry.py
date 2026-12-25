@@ -158,7 +158,8 @@ def build_cwe(path):
     current, outdated = set(), set()
     for elem in root.iter():
         tag = elem.tag.rsplit("}", 1)[-1]
-        if tag in ("Weakness", "Category", "View") and elem.get("ID"):
+        # CWE 5.0 renamed "Category" to "Grouping"; both are real CWE ids.
+        if tag in ("Weakness", "Category", "Grouping", "View") and elem.get("ID"):
             cwe = "CWE-%s" % elem.get("ID")
             (outdated if elem.get("Status") in ("Deprecated", "Obsolete") else current).add(cwe)
     return _split(current, outdated), root.get("Version")

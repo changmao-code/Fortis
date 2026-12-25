@@ -115,3 +115,21 @@ def test_generated_registry_matches_published_counts():
     assert len(reg["owasp"]["current"]) == 10
     assert "T1566.001" in reg["attack"]["current"]
     assert "AC-2(1)" in reg["sp800_53"]["current"]
+
+
+def test_cwe_groupings_and_categories_are_real_ids(tmp_path):
+    # CWE 5.x calls them Grouping, 4.x Category. Reading only "Category" made the
+    # metric report the real CWE-1001 as fabricated (Issue #12).
+    from eval import build_id_registry
+
+    xml = """<Weakness_Catalog xmlns="http://cwe.mitre.org/cwe-8" Version="5.1">
+      <Weaknesses><Weakness ID="79" Status="Stable"/></Weaknesses>
+      <Groupings><Grouping ID="1001" Status="Incomplete"/>
+                 <Grouping ID="1" Status="Deprecated"/></Groupings>
+      <Categories><Category ID="2" Status="Draft"/></Categories></Weakness_Catalog>"""
+    path = tmp_path / "cwec.xml"
+    path.write_text(xml, encoding="utf-8")
+    (current, outdated), version = build_id_registry.build_cwe(str(path))
+    assert current == ["CWE-1001", "CWE-2", "CWE-79"]
+    assert outdated == ["CWE-1"]
+    assert version == "5.1"

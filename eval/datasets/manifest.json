@@ -17,7 +17,7 @@
     "core/frameworks/pci_dss.json": "dd54af00d66851a98aae893886f5186274e9f5915473ff74616ca7ece6de1c48",
     "core/frameworks/soc2_tsc.json": "49eeb4e013f4ab0a68a2bda06a6b2af2525a17dc788d142ceb0f8d0e890e03c5",
     "eval/datasets/golden_qa.json": "2c6f403ecff5f3d8cb6ee16f94131820c5feae94f845cfe42c57e39ab3021829",
-    "eval/datasets/id_registry.json": "4598fba457217b27277c95f25009ef8478182b4b8c4d43fb5eed94445b6db0d5",
+    "eval/datasets/id_registry.json": "e17fc1fea9f05b19a99a0f83de3c38faf3ee4d2137523cbd67a33735e925da8c",
     "eval/datasets/ocr_docs.json": "affee08a654565d928495b8b94ca17415f9d4c3b1ee7e0f4b870f79f6aef13c6",
     "eval/datasets/soc_qa.json": "5e80578c0fc60ef4d7d6a1afd67e7761244afe1f6afaf4ce9a1893b127bb3c1d",
     "training/sample-lab-docs/firewall-config.txt": "75b97c4105e13493f23fc494190e266c34720dee0e8a1f6b2bfd1c8159f4f717",
