@@ -22,6 +22,7 @@ click==8.5.0
 cloudpickle==3.1.2
 clr_loader==0.3.1
 colorama==0.4.6
+colorlog==6.12.0
 contourpy==1.4.0
 cycler==0.12.1
 diskcache==5.6.3
@@ -63,7 +64,9 @@ narwhals==2.26.0
 networkx==3.6.1
 numpy==2.5.3
 oauthlib==3.3.1
+omegaconf==2.4.0
 onnxruntime==1.30.0
+opencv-python-headless==5.1.0.95
 openpyxl==3.1.5
 opentelemetry-api==1.44.0
 opentelemetry-exporter-otlp-proto-common==1.44.0
@@ -80,6 +83,7 @@ propcache==0.5.2
 protobuf==7.36.1
 proxy_tools==0.1.0
 pybase64==1.5.0
+pyclipper==1.4.0
 pycparser==3.0
 pydantic-settings==2.15.0
 pydantic==2.13.5
@@ -99,6 +103,7 @@ pythonnet==3.1.0
 pywebview==6.2.1
 PyYAML==6.0.3
 rank-bm25==0.2.2
+rapidocr==3.10.1
 referencing==0.37.0
 regex==2026.9.10
 reportlab==5.0.1
@@ -111,6 +116,7 @@ scikit-learn==1.9.1
 scipy==1.18.1
 sentence-transformers==6.0.1
 setuptools==84.0.0
+shapely==2.2.0
 shellingham==1.5.4
 six==1.17.0
 starlette==1.6.0
